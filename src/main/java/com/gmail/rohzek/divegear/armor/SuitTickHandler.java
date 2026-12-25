@@ -3,6 +3,7 @@ package com.gmail.rohzek.divegear.armor;
 import com.gmail.rohzek.divegear.lib.ConfigurationManager;
 import com.gmail.rohzek.divegear.lib.LogHelper;
 import com.gmail.rohzek.divegear.lib.Reference;
+import com.gmail.rohzek.divegear.lib.TankUpgrades;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -56,6 +57,18 @@ public class SuitTickHandler
 		ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 		ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
 		ItemStack feet = player.getItemBySlot(EquipmentSlot.FEET);
+
+		// Built-in enchantments are intrinsic: re-apply while worn so a
+		// grindstone (or an older un-enchanted stack) cannot strip them.
+		// ensure() is a no-op when the enchantment is already present.
+		SuitEnchantments.ensure(head, player.level().registryAccess());
+		SuitEnchantments.ensure(chest, player.level().registryAccess());
+		SuitEnchantments.ensure(legs, player.level().registryAccess());
+		SuitEnchantments.ensure(feet, player.level().registryAccess());
+		if(is(chest, SArmor.DIVE_CHEST.get()) || is(chest, SArmor.NETHER_DIVE_CHEST.get()))
+		{
+			TankUpgrades.ensureMaxDamage(chest);
+		}
 
 		if(ConfigurationManager.GENERAL.invincibleArmor.get())
 		{
@@ -196,7 +209,7 @@ public class SuitTickHandler
 			return true;
 		}
 
-		return chest.getDamageValue() < chest.getMaxDamage();
+		return TankUpgrades.remainingMs(chest) > 0;
 	}
 
 	private static void drainTank(ItemStack chest)
@@ -206,9 +219,11 @@ public class SuitTickHandler
 			return;
 		}
 
-		int damage = Math.min(chest.getDamageValue() + MS_PER_TICK, chest.getMaxDamage());
+		TankUpgrades.ensureMaxDamage(chest);
+		int capacity = TankUpgrades.capacityMs(chest);
+		int damage = Math.min(chest.getDamageValue() + MS_PER_TICK, capacity);
 		chest.setDamageValue(damage);
-		LogHelper.Debug("Tank draining. Damage is at: " + damage + " Max damage is: " + chest.getMaxDamage());
+		LogHelper.Debug("Tank draining. Damage is at: " + damage + " Capacity is: " + capacity);
 	}
 
 	private static void refillTank(ItemStack chest)
@@ -218,6 +233,7 @@ public class SuitTickHandler
 			return;
 		}
 
+		TankUpgrades.ensureMaxDamage(chest);
 		int refill = MS_PER_TICK * ConfigurationManager.GENERAL.airReturnSpeed.get();
 		chest.setDamageValue(Math.max(chest.getDamageValue() - refill, 0));
 	}

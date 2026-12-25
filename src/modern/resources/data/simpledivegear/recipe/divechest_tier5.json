@@ -1,0 +1,14 @@
+{
+  "type": "simpledivegear:tank_upgrade",
+  "template": "minecraft:netherite_scrap",
+  "base": "simpledivegear:divechest",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "simpledivegear:divechest",
+    "count": 1,
+    "components": {
+      "simpledivegear:tank_tier": 5
+    }
+  },
+  "tier": 5
+}

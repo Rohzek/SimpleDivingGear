@@ -2,12 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "simplenetherdivegear:netherdivegear"
+        "texture": "simpledivegear:netherdivegear"
       }
     ],
     "humanoid_leggings": [
       {
-        "texture": "simplenetherdivegear:netherdivegear"
+        "texture": "simpledivegear:netherdivegear"
       }
     ]
   }

@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 
 import com.gmail.rohzek.divegear.lib.ConfigurationManager;
 import com.gmail.rohzek.divegear.lib.Reference;
+import com.gmail.rohzek.divegear.lib.TankUpgrades;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -102,8 +103,35 @@ public class SDiveGear extends ArmorItem
 	@Override
 	public int getMaxDamage(ItemStack stack)
 	{
-		return ((ConfigurationManager.GENERAL.minutesOfAir.get() * 60) * 1000);
+		return TankUpgrades.capacityMs(stack);
 	}
+
+	/**
+	 * Restore the suit's built-in enchantment when crafted (Erika's
+	 * original onCraftedBy, re-enabled). SuitEnchantments also covers
+	 * creative-tab stacks, smithing upgrades, and re-applying while worn.
+	 */
+	//? if >=26.1 {
+	/*@Override
+	public void onCraftedBy(ItemStack stack, net.minecraft.world.entity.player.Player player)
+	{
+		SuitEnchantments.ensure(stack, player.level().registryAccess());
+		if(stack.getItem() == tankItem.get())
+		{
+			TankUpgrades.ensureMaxDamage(stack);
+		}
+	}
+	*///?} else {
+	@Override
+	public void onCraftedBy(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player)
+	{
+		SuitEnchantments.ensure(stack, level.registryAccess());
+		if(stack.getItem() == tankItem.get())
+		{
+			TankUpgrades.ensureMaxDamage(stack);
+		}
+	}
+	//?}
 
 	//? if <1.21.4 {
 	@Override
@@ -157,7 +185,7 @@ public class SDiveGear extends ArmorItem
 	{
 		if(stack.getItem() == tankItem.get())
 		{
-			long milliseconds = stack.getMaxDamage() - stack.getDamageValue();
+			long milliseconds = TankUpgrades.remainingMs(stack);
 
 			long minutes = (milliseconds / 1000) / 60;
 			long seconds = (milliseconds / 1000) % 60;
@@ -170,6 +198,8 @@ public class SDiveGear extends ArmorItem
 			{
 				tooltips.accept(Component.literal(I18n.get(chargeLeftKey) + ": " + minutes + ":" + (seconds < 10 ? "0" + seconds : seconds)));
 			}
+			tooltips.accept(Component.translatable("display.simpledivegear.tanktier",
+					TankUpgrades.tier(stack), TankUpgrades.capacityMinutes(stack)));
 		}
 	}
 	*///?} else {
@@ -178,7 +208,7 @@ public class SDiveGear extends ArmorItem
 	{
 		if(stack.getItem() == tankItem.get())
 		{
-			long milliseconds = stack.getMaxDamage() - stack.getDamageValue();
+			long milliseconds = TankUpgrades.remainingMs(stack);
 
 			long minutes = (milliseconds / 1000) / 60;
 			long seconds = (milliseconds / 1000) % 60;
@@ -191,6 +221,8 @@ public class SDiveGear extends ArmorItem
 			{
 				tooltips.add(Component.literal(I18n.get(chargeLeftKey) + ": " + minutes + ":" + (seconds < 10 ? "0" + seconds : seconds)));
 			}
+			tooltips.add(Component.translatable("display.simpledivegear.tanktier",
+					TankUpgrades.tier(stack), TankUpgrades.capacityMinutes(stack)));
 		}
 	}
 	//?}

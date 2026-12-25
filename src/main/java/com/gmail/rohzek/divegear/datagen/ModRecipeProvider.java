@@ -4,6 +4,17 @@ import java.util.concurrent.CompletableFuture;
 
 import com.gmail.rohzek.divegear.armor.SArmor;
 import com.gmail.rohzek.divegear.items.DiveGearItems;
+import com.gmail.rohzek.divegear.lib.Reference;
+import com.gmail.rohzek.divegear.recipe.TankUpgradeRecipe;
+
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -36,6 +47,7 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 		chestplateUpgrades();
 		helmetUpgrades();
 		leggingsUpgrades();
+		tankUpgrades();
 		
 		ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, DiveGearItems.DIVE_HELMET_CORE)
 				.define('P', tag(Tags.Items.GLASS_PANES))
@@ -46,6 +58,31 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 				.save(this.output);
 	}
 	
+	/** Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes. */
+	private void tankUpgrades()
+	{
+		Item[] templates = {Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP};
+		Item[] additions = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT};
+		for(int tier = 1; tier <= 5; tier++)
+		{
+			tankUpgrade("divechest_tier" + tier, templates[tier - 1], SArmor.DIVE_CHEST.get(), additions[tier - 1], tier);
+			tankUpgrade("netherdivechest_tier" + tier, templates[tier - 1], SArmor.NETHER_DIVE_CHEST.get(), additions[tier - 1], tier);
+		}
+	}
+
+	private void tankUpgrade(String name, Item template, Item tank, Item addition, int tier)
+	{
+		ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE,
+				ResourceLocation.fromNamespaceAndPath(Reference.MODID, name));
+		Advancement.Builder advancement = this.output.advancement()
+				.addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(key))
+				.addCriterion("has_material", has(tank))
+				.rewards(AdvancementRewards.Builder.recipe(key))
+				.requirements(AdvancementRequirements.Strategy.OR);
+		this.output.accept(key, TankUpgradeRecipe.create(template, tank, addition, tank, tier),
+				advancement.build(ResourceLocation.fromNamespaceAndPath(Reference.MODID, "recipes/combat/" + name)));
+	}
+
 	private void bootsUpgrades() 
 	{
 		boots(Tags.Items.LEATHERS, Tags.Items.OBSIDIANS, Tags.Items.DYES_ORANGE, SArmor.DIVE_BOOTS.get());
@@ -189,6 +226,7 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 		chestplateUpgrades();
 		helmetUpgrades();
 		leggingsUpgrades();
+		tankUpgrades();
 		
 		ShapedRecipeBuilder.shaped(this.registries.lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.MISC, DiveGearItems.DIVE_HELMET_CORE)
 				.define('P', tag(Tags.Items.GLASS_PANES))
@@ -323,6 +361,31 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 	}
 
 
+	/** Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes. */
+	private void tankUpgrades()
+	{
+		Item[] templates = {Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP};
+		Item[] additions = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT};
+		for(int tier = 1; tier <= 5; tier++)
+		{
+			tankUpgrade("divechest_tier" + tier, templates[tier - 1], SArmor.DIVE_CHEST.get(), additions[tier - 1], tier);
+			tankUpgrade("netherdivechest_tier" + tier, templates[tier - 1], SArmor.NETHER_DIVE_CHEST.get(), additions[tier - 1], tier);
+		}
+	}
+
+	private void tankUpgrade(String name, Item template, Item tank, Item addition, int tier)
+	{
+		ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE,
+				ResourceLocation.fromNamespaceAndPath(Reference.MODID, name));
+		Advancement.Builder advancement = this.output.advancement()
+				.addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(key))
+				.addCriterion("has_material", has(tank))
+				.rewards(AdvancementRewards.Builder.recipe(key))
+				.requirements(AdvancementRequirements.Strategy.OR);
+		this.output.accept(key, TankUpgradeRecipe.create(template, tank, addition, tank, tier),
+				advancement.build(ResourceLocation.fromNamespaceAndPath(Reference.MODID, "recipes/combat/" + name)));
+	}
+
 	public static class Runner extends RecipeProvider.Runner
 	{
 		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
@@ -358,6 +421,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 		chestplateUpgrades(recipeOutput);
 		helmetUpgrades(recipeOutput);
 		leggingsUpgrades(recipeOutput);
+		tankUpgrades(recipeOutput);
 		
 		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, DiveGearItems.DIVE_HELMET_CORE)
 				.define('P', Tags.Items.GLASS_PANES)
@@ -489,6 +553,30 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 				.pattern("XDX")
 				.unlockedBy("has_material", has(material_base))
 				.save(recipeOutput);
+	}
+
+	/** Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes. */
+	private static void tankUpgrades(RecipeOutput recipeOutput)
+	{
+		Item[] templates = {Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP};
+		Item[] additions = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT};
+		for(int tier = 1; tier <= 5; tier++)
+		{
+			tankUpgrade(recipeOutput, "divechest_tier" + tier, templates[tier - 1], SArmor.DIVE_CHEST.get(), additions[tier - 1], tier);
+			tankUpgrade(recipeOutput, "netherdivechest_tier" + tier, templates[tier - 1], SArmor.NETHER_DIVE_CHEST.get(), additions[tier - 1], tier);
+		}
+	}
+
+	private static void tankUpgrade(RecipeOutput recipeOutput, String name, Item template, Item tank, Item addition, int tier)
+	{
+		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Reference.MODID, name);
+		Advancement.Builder advancement = recipeOutput.advancement()
+				.addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+				.addCriterion("has_material", has(tank))
+				.rewards(AdvancementRewards.Builder.recipe(id))
+				.requirements(AdvancementRequirements.Strategy.OR);
+		recipeOutput.accept(id, TankUpgradeRecipe.create(template, tank, addition, tank, tier),
+				advancement.build(ResourceLocation.fromNamespaceAndPath(Reference.MODID, "recipes/combat/" + name)));
 	}
 
 }

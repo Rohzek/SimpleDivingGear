@@ -24,6 +24,10 @@ public class ConfigurationManager
     	public final ModConfigSpec.ConfigValue<Integer> airDisplayCustomY;
     	
     	public final ModConfigSpec.ConfigValue<Boolean> invincibleArmor;
+	
+	public final ModConfigSpec.ConfigValue<Boolean> helmetOverlay;
+	public final ModConfigSpec.ConfigValue<Integer> helmetOverlayOpacity;
+	public final ModConfigSpec.ConfigValue<Boolean> helmetOverlayLowAirWarning;
     	
     	public General(ModConfigSpec.Builder builder)
         {
@@ -72,6 +76,18 @@ public class ConfigurationManager
                     .comment("If the head, legs, and feet should repair themselves if damage is recieved [false/true|default:true]")
                     .translation("invinciblearmor." + Reference.MODID + ".config")
                     .define("invincibleArmor", true);
+            
+            helmetOverlay = builder.comment("Enables/Disables the first-person helmet glass overlay [false/true|default:true]")
+            		.translation("helmetoverlay." + Reference.MODID + ".config")
+            		.define("helmetOverlay", true);
+            
+            helmetOverlayOpacity = builder.comment("Opacity of the first-person helmet overlay, in percent [0..100|default:60]")
+            		.translation("helmetoverlayopacity." + Reference.MODID + ".config")
+            		.defineInRange("helmetOverlayOpacity", 60, 0, 100);
+            
+            helmetOverlayLowAirWarning = builder.comment("Tint/pulse the helmet overlay when air/coolant is low [false/true|default:true]")
+            		.translation("helmetoverlaylowairwarning." + Reference.MODID + ".config")
+            		.define("helmetOverlayLowAirWarning", true);
             
             builder.pop();
         }

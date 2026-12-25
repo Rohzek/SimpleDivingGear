@@ -19,5 +19,11 @@
 	"display.simpledivegear.airempty": "Air Tank Empty",
 	
 	"display.simpledivegear.coolantleft": "Coolant Left",
-	"display.simpledivegear.coolantempty": "Coolant Tank Empty"
+	"display.simpledivegear.coolantempty": "Coolant Tank Empty",
+	
+	"display.simpledivegear.tanktier": "Tank Tier %s (%s min capacity)",
+	
+	"helmetoverlay.simpledivegear.config": "First-person helmet overlay",
+	"helmetoverlayopacity.simpledivegear.config": "Helmet overlay opacity (%)",
+	"helmetoverlaylowairwarning.simpledivegear.config": "Helmet overlay low air/coolant warning"
 }
