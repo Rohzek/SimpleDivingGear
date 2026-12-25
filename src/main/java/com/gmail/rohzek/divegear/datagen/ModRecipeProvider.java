@@ -40,10 +40,13 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 //? if >=26.3 {
 /*public class ModRecipeProvider extends RecipeProvider 
 {
+	private final net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.crafting.Recipe<?>> recipeContext;
+
 	public ModRecipeProvider(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.crafting.Recipe<?>> recipeOutput,
 			net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> advancementOutput)
 	{
 		super(recipeOutput, advancementOutput);
+		this.recipeContext = recipeOutput;
 	}
 
 	@Override
@@ -81,7 +84,7 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 		ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE,
 				ResourceLocation.fromNamespaceAndPath(Reference.MODID, name));
 		Advancement.Builder advancement = this.output.advancement()
-				.addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(key))
+				.addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(this.recipeContext.lookup(Registries.RECIPE).getOrThrow(key)))
 				.addCriterion("has_material", has(tank))
 				.rewards(AdvancementRewards.Builder.recipe(key))
 				.requirements(AdvancementRequirements.Strategy.OR);
