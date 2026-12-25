@@ -29,7 +29,11 @@ public class SimpleDivingGear
 		// Register the mod
 		//modEventBus.register(this);
 		
-		if (FMLEnvironment.dist == Dist.CLIENT) 
+		//? if >=1.21.9 {
+		/*if (FMLEnvironment.getDist() == Dist.CLIENT)
+		*///?} else {
+		if (FMLEnvironment.dist == Dist.CLIENT)
+		//?}
 		{
 			modEventBus.addListener(AirCounter.INSTANCE::onRegisterOverlays);
         }
@@ -41,7 +45,11 @@ public class SimpleDivingGear
 
 		// Register configuration file
 		final ModLoadingContext modLoadingContext = ModLoadingContext.get();
+		//? if >=26.3 {
+		/*modContainer.registerConfig(ModConfig.Type.LOCAL, ConfigurationManager.spec);
+		*///?} else {
 		modContainer.registerConfig(ModConfig.Type.COMMON, ConfigurationManager.spec);
+		//?}
 		
 		/**
 		 * To use any wooden planks use:

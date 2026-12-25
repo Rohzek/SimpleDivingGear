@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "#c:dusts/glowstone",
+    "P": "#c:dusts/redstone",
+    "X": "simpledivegear:netherdivehelmet"
+  },
+  "pattern": [
+    "L",
+    "X",
+    "P"
+  ],
+  "result": {
+    "id": "simpledivegear:netherdivehelmetlighted"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "#c:obsidians",
+    "D": "#c:dyes/orange",
+    "X": "#c:leathers"
+  },
+  "pattern": [
+    "XXX",
+    "XBX",
+    "XDX"
+  ],
+  "result": {
+    "id": "simpledivegear:divelegs"
+  }
+}

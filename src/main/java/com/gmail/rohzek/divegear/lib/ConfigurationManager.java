@@ -66,7 +66,7 @@ public class ConfigurationManager
             
             airDisplayCustomY = builder.comment("Allows for a completely custom Y value for the location of the air counter. Is resolution dependant! [default:0f]")
             		.translation("displaycustomy." + Reference.MODID + ".config")
-            		.define("airDisplayCustomX", 0);
+            		.define("airDisplayCustomY", 0);
             
             invincibleArmor = builder
                     .comment("If the head, legs, and feet should repair themselves if damage is recieved [false/true|default:true]")

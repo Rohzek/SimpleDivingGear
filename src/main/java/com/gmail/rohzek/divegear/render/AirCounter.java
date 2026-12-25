@@ -8,15 +8,20 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+//? if <1.21.6 {
 import net.minecraft.client.gui.LayeredDraw;
+//?}
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
+//? if >=1.21.6 {
+/*public class AirCounter implements net.neoforged.neoforge.client.gui.GuiLayer
+*///?} else {
 public class AirCounter implements LayeredDraw.Layer
+//?}
 {
 	public static AirCounter INSTANCE = new AirCounter();
 	
@@ -32,10 +37,9 @@ public class AirCounter implements LayeredDraw.Layer
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
 		
-		if(ConfigurationManager.GENERAL.consumeAir.get() && ConfigurationManager.GENERAL.displayAirRemaining.get() && !player.isCreative()) 
+		if(player != null && ConfigurationManager.GENERAL.consumeAir.get() && ConfigurationManager.GENERAL.displayAirRemaining.get() && !player.isCreative() && !player.isSpectator()) 
 		{
-			NonNullList<ItemStack> armor = player.getInventory().armor;
-			ItemStack chest = armor.get(2);
+			ItemStack chest = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
 			
 			if(chest.getItem().equals(SArmor.DIVE_CHEST.get()) || chest.getItem().equals(SArmor.NETHER_DIVE_CHEST.get())) 
 			{
@@ -49,7 +53,7 @@ public class AirCounter implements LayeredDraw.Layer
 	        	
 	        	if(chest.getItem().equals(SArmor.DIVE_CHEST.get())) 
 				{
-	        		if(minutes == 0 && seconds == 0 && chest.getDamageValue() == chest.getMaxDamage() - 20) 
+	        		if(miliseconds <= 0) 
 		        	{ 
 		        		display = I18n.get("display.simpledivegear.airempty");
 		        		color = Integer.parseInt("db8786", 16);
@@ -63,7 +67,7 @@ public class AirCounter implements LayeredDraw.Layer
 				
 				if(chest.getItem().equals(SArmor.NETHER_DIVE_CHEST.get())) 
 				{	        	
-		        	if(minutes == 0 && seconds == 0 && chest.getDamageValue() == chest.getMaxDamage() - 20) 
+		        	if(miliseconds <= 0) 
 		        	{ 
 		        		display = I18n.get("display.simpledivegear.coolantempty");
 		        		color = Integer.parseInt("db8786", 16);
