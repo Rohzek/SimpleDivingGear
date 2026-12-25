@@ -1,0 +1,14 @@
+{
+  "type": "simpledivegear:tank_upgrade",
+  "template": "minecraft:gold_ingot",
+  "base": "simpledivegear:netherdivechest",
+  "addition": "minecraft:diamond",
+  "result": {
+    "id": "simpledivegear:netherdivechest",
+    "count": 1,
+    "components": {
+      "simpledivegear:tank_tier": 3
+    }
+  },
+  "tier": 3
+}

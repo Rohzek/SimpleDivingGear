@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "#c:obsidians",
+    "D": "#c:dyes/orange",
+    "X": "#c:leathers"
+  },
+  "pattern": [
+    "XBX",
+    "XDX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "simpledivegear:diveboots"
+  }
+}

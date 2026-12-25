@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:netherite_scrap",
+    "D": "#c:dyes/red",
+    "X": "#c:leathers"
+  },
+  "pattern": [
+    "XBX",
+    "XDX"
+  ],
+  "result": {
+    "id": "simpledivegear:netherdiveboots"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "simpledivegear:divegear"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "simpledivegear:divegear"
+      }
+    ]
+  }
+}

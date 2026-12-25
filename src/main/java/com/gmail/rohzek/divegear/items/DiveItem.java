@@ -4,8 +4,8 @@ import net.minecraft.world.item.Item;
 
 public class DiveItem extends Item
 {
-	public DiveItem() 
+	public DiveItem(Item.Properties properties)
 	{
-		super(new Item.Properties().stacksTo(1));
+		super(properties.stacksTo(1));
 	}
 }

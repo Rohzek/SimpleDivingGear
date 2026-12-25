@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "#c:obsidians",
+    "X": "#c:ingots/iron"
+  },
+  "pattern": [
+    "XBX",
+    "B B",
+    "XBX"
+  ],
+  "result": {
+    "id": "simpledivegear:divechest"
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "parent": "block/orientable",
+    "textures": {
+        "top": "simpledivegear:block/nether_clear",
+        "front": "simpledivegear:block/nether_clear",
+        "side": "simpledivegear:block/nether_clear"
+    }
+}

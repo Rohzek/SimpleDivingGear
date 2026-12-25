@@ -1,0 +1,20 @@
+{
+  "type": "simpledivegear:tank_upgrade",
+  "template": {
+    "item": "minecraft:diamond"
+  },
+  "base": {
+    "item": "simpledivegear:divechest"
+  },
+  "addition": {
+    "item": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "simpledivegear:divechest",
+    "count": 1,
+    "components": {
+      "simpledivegear:tank_tier": 4
+    }
+  },
+  "tier": 4
+}

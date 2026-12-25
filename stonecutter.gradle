@@ -1,0 +1,19 @@
+plugins {
+    id 'dev.kikugie.stonecutter'
+}
+
+stonecutter.active '1.21.1'
+
+stonecutter.parameters {
+    // ResourceLocation was renamed to Identifier in 1.21.11
+    replacements.string {
+        direction = eval(current.version, '>=1.21.11')
+        replace 'ResourceLocation', 'Identifier'
+    }
+    // GuiGraphics was renamed to GuiGraphicsExtractor in 26.1
+    replacements.string {
+        direction = eval(current.version, '>=26.1')
+        replace 'GuiGraphics', 'GuiGraphicsExtractor'
+        replace '.drawString(', '.text('
+    }
+}

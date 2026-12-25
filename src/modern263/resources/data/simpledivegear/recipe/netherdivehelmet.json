@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "simpledivegear:divehelmetcore",
+    "X": "minecraft:netherite_scrap"
+  },
+  "pattern": [
+    "XXX",
+    "XCX"
+  ],
+  "result": {
+    "id": "simpledivegear:netherdivehelmet"
+  }
+}
