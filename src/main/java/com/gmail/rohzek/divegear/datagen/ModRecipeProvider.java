@@ -58,7 +58,7 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 				.save(this.output);
 	}
 	
-	/** Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes. */
+	// Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes.
 	private void tankUpgrades()
 	{
 		Item[] templates = {Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP};
@@ -361,7 +361,7 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 	}
 
 
-	/** Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes. */
+	// Smithing tank upgrades: 2 -> 4 -> 8 -> 16 -> 40 -> 60 minutes.
 	private void tankUpgrades()
 	{
 		Item[] templates = {Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.NETHERITE_SCRAP};
