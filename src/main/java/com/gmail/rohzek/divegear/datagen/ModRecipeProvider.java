@@ -10,7 +10,11 @@ import com.gmail.rohzek.divegear.recipe.TankUpgradeRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+//? if >=1.21.11 && <26.2 {
+/*import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+*///?} else {
+import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+//?}
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;

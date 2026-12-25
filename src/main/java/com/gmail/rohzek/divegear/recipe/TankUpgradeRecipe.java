@@ -256,8 +256,9 @@ public class TankUpgradeRecipe extends SmithingTransformRecipe
 	//?}
 
 	@Override
-	public RecipeSerializer<? extends SmithingTransformRecipe> getSerializer()
+	@SuppressWarnings("unchecked")
+	public RecipeSerializer<SmithingTransformRecipe> getSerializer()
 	{
-		return SERIALIZER;
+		return (RecipeSerializer<SmithingTransformRecipe>) (RecipeSerializer<?>) SERIALIZER;
 	}
 }

@@ -111,7 +111,7 @@ public class SDiveGear extends ArmorItem
 	 * original onCraftedBy, re-enabled). SuitEnchantments also covers
 	 * creative-tab stacks, smithing upgrades, and re-applying while worn.
 	 */
-	//? if >=26.1 {
+	//? if >=1.21.5 {
 	/*@Override
 	public void onCraftedBy(ItemStack stack, net.minecraft.world.entity.player.Player player)
 	{
