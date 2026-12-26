@@ -2,7 +2,7 @@ package com.gmail.rohzek.divegear.armor;
 
 import java.util.List;
 
-import org.jetbrains.annotations.Nullable;
+//import org.jetbrains.annotations.Nullable;
 
 import com.gmail.rohzek.divegear.lib.ConfigurationManager;
 import com.gmail.rohzek.divegear.lib.LogHelper;
@@ -27,8 +27,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.item.equipment.EquipmentModel.Layer;
-import net.minecraft.world.item.equipment.EquipmentModel.LayerType;
+//import net.minecraft.world.item.equipment.EquipmentModel.Layer;
+//import net.minecraft.world.item.equipment.EquipmentModel.LayerType;
 import net.minecraft.world.level.Level;
 
 /**
@@ -127,12 +127,13 @@ public class SDiveGear extends ArmorItem
 		*/
 	}
 	
+	/*
 	@Override
 	public boolean isRepairable(ItemStack stack) 
 	{
 		return false;
 	}
-	
+	*/
 	
 	
 	@Override
@@ -153,11 +154,13 @@ public class SDiveGear extends ArmorItem
 		return false;
 	}
 	
+	
+	/*
 	@Override
 	public @Nullable ResourceLocation getArmorTexture(ItemStack stack, LayerType type, Layer layer, ResourceLocation _default) 
 	{
 		return ResourceLocation.fromNamespaceAndPath(Reference.MODID, "textures/models/armor/divegear" + (type == LayerType.HUMANOID_LEGGINGS ? "_layer_2" : "_layer_1") + ".png");
-	}
+	}*/
 	
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag tooltipFlag) 

@@ -16,6 +16,9 @@ import net.neoforged.neoforge.common.Tags;
 
 public class SArmor
 {
+	public static final ArmorMaterial DIVE_GEAR_ARMOR_MATERIAL = new ArmorMaterial();
+	
+	/*
 	public static final ArmorMaterial DIVE_GEAR_ARMOR_MATERIAL = new ArmorMaterial(
 			15, 
 			Util.make(new EnumMap<>(ArmorType.class), map -> {
@@ -47,6 +50,7 @@ public class SArmor
 			0,
 			Tags.Items.INGOTS_NETHERITE, 
 			ResourceLocation.fromNamespaceAndPath(Reference.MODID, "netherdivegear"));
+	*/
 	
 	public static final Supplier<ArmorItem> DIVE_HELMET = DeferredRegistration.ITEMS.register("divehelmet", () -> new SDiveGear(DIVE_GEAR_ARMOR_MATERIAL, ArmorType.HELMET, "divehelmet"));
 	public static final Supplier<ArmorItem> DIVE_HELMET_LIGHTS = DeferredRegistration.ITEMS.register("divehelmetlighted", () -> new SDiveGear(DIVE_GEAR_ARMOR_MATERIAL, ArmorType.HELMET, "divehelmetlighted"));
